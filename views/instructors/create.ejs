@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Create Instructor</title>
+  </head>
+  <body>
+    <hr />
+    <h1>Create a New Instructor</h1>
+    <hr />
+
+    <form action="/instructors/create" method="POST">
+      <label>Name:</label>
+      <input type="text" name="name" /><br />
+
+      <label>Email:</label>
+      <input type="email" name="email" /><br />
+
+      <label>Years of Experience:</label>
+      <input type="number" name="yearsOfExperience" /><br />
+
+      <button type="submit">Create</button>
+    </form>
+    <hr />
+
+    <a href="/instructors">See All Instructors</a>
+      <Hr>
+    <a href="/">Back to Home</a>
+    <hr />
+  </body>
+</html>

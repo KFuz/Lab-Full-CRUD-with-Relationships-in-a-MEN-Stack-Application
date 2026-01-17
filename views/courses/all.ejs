@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Courses</title>
+</head>
+<body>
+
+<h1>All Courses</h1>
+
+<ul>
+  <% courses.forEach(function(course) { %>
+    <li>
+      <a href="/courses/<%= course._id %>"><%= course.title %></a> 
+      - Instructor: <% if (course.instructor) { %><%= course.instructor.name %><% } else { %>N/A<% } %>
+    </li>
+  <% }) %>
+</ul>
+
+<hr>
+<a href="/courses/create">Create New Course</a>
+  <Hr>
+    <a href="/">Back to Home</a>
+<hr>
+
+</body>
+</html>

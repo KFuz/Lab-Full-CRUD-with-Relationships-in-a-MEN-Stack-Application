@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Course Details</title>
+</head>
+<body>
+  <h1>Course Details</h1>
+
+  <p>Title: <%= course.title %></p>
+  <p>Description: <%= course.description %></p>
+  <p>Price: $<%= course.price %></p>
+  <p>Instructor: <%= course.instructor.name %></p>
+
+  <h2>Reviews</h2>
+    <ul>
+      <% course.reviews.forEach(function(review) { %>
+        <li>
+          <%= review.studentName %> rated <%= review.rating %>/5
+          <br>
+          <%= review.comment %>
+        </li>
+      <% }) %>
+    </ul>
+
+
+  <h3>Add a Review</h3>
+  <form action="/courses/<%= course._id %>/reviews" method="POST">
+    <label>Student Name:</label>
+    <input type="text" name="studentName"><br>
+
+    <label>Rating:</label>
+    <input type="number" name="rating" min="1" max="5"><br>
+
+    <label>Comment:</label>
+    <textarea name="comment"></textarea><br>
+
+    <button type="submit">Add Review</button>
+  </form>
+
+
+
+  <form action="/courses/delete/<%= course._id %>" method="POST">
+  <button>Delete course</button>
+</form>
+
+
+  <a href="/courses">Back to All Courses</a>
+    <Hr>
+    <a href="/">Back to Home</a>
+</body>
+</html>

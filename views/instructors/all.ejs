@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Instructors</title>
+</head>
+<body>
+    <hr>
+  <h1>All Instructors</h1>
+  <hr>
+  <ul>
+    <% instructors.forEach(function(instructor) { %>
+      <li>
+        <a href="/instructors/<%= instructor._id %>"><%= instructor.name %></a> - <%= instructor.email %>
+      </li>
+    <% }) %>
+  </ul>
+  <Hr>
+  <a href="/instructors/create">Create New Instructor</a>
+    <Hr>
+    <a href="/">Back to Home</a>
+  <hr>
+</body>
+</html>
